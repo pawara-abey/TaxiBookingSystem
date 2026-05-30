@@ -1,14 +1,34 @@
 package com.taxibookingsystem.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "payments")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "payment_type", discriminatorType = DiscriminatorType.STRING)
+@DiscriminatorValue("STANDARD")
 public class Payment {
 
-    // Encapsulation — private fields
+    @Id
+    @Column(name = "payment_id")
     private String paymentId;
+
+    @Column(name = "booking_id", nullable = false)
     private String bookingId;
+
+    @Column(name = "passenger_name", nullable = false)
     private String passengerName;
+
+    @Column(name = "amount", nullable = false)
     private double amount;
-    private String method; // CASH, CARD, ONLINE
-    private String status; // PENDING, COMPLETED, FAILED
+
+    @Column(name = "method", nullable = false)
+    private String method;
+
+    @Column(name = "status", nullable = false)
+    private String status;
+
+    public Payment() {}
 
     public Payment(String paymentId, String bookingId, String passengerName,
                    double amount, String method, String status) {
@@ -20,7 +40,8 @@ public class Payment {
         this.status = status;
     }
 
-    public Payment() {}
+    // Helper for Thymeleaf
+    public String getPaymentType() { return "STANDARD"; }
 
     public String getPaymentId()     { return paymentId; }
     public String getBookingId()     { return bookingId; }
@@ -35,9 +56,4 @@ public class Payment {
     public void setAmount(double amount)               { this.amount = amount; }
     public void setMethod(String method)               { this.method = method; }
     public void setStatus(String status)               { this.status = status; }
-
-    public String toFileString() {
-        return paymentId + "," + bookingId + "," + passengerName + ","
-                + amount + "," + method + "," + status;
-    }
 }

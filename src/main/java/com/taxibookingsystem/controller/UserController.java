@@ -1,5 +1,6 @@
 package com.taxibookingsystem.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import com.taxibookingsystem.model.User;
 import com.taxibookingsystem.service.UserService;
 import com.taxibookingsystem.util.SessionManager;
@@ -12,7 +13,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/users")
 public class UserController {
 
-    private final UserService userService = new UserService();
+    @Autowired
+    private UserService userService;
 
     // READ — Admin only
     @GetMapping("/list")

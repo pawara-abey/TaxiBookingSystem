@@ -1,9 +1,11 @@
 package com.taxibookingsystem.controller;
 
+import com.taxibookingsystem.model.OnlinePayment;
 import com.taxibookingsystem.model.Payment;
 import com.taxibookingsystem.service.PaymentService;
 import com.taxibookingsystem.util.SessionManager;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -12,9 +14,9 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/payments")
 public class PaymentController {
 
-    private final PaymentService paymentService = new PaymentService();
+    @Autowired
+    private PaymentService paymentService;
 
-    // READ — Admin + Customer
     @GetMapping("/list")
     public String listPayments(HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -24,7 +26,6 @@ public class PaymentController {
         return "payment-list";
     }
 
-    // CREATE — Admin only
     @GetMapping("/new")
     public String showAddForm(HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -34,20 +35,33 @@ public class PaymentController {
     }
 
     @PostMapping("/create")
-    public String createPayment(@RequestParam String bookingId,
-                                @RequestParam String passengerName,
-                                @RequestParam double amount,
-                                @RequestParam String method,
-                                @RequestParam String status,
-                                HttpSession session) {
+    public String createPayment(
+            @RequestParam String bookingId,
+            @RequestParam String passengerName,
+            @RequestParam double amount,
+            @RequestParam String method,
+            @RequestParam String status,
+            @RequestParam(required = false) String transactionId,
+            HttpSession session) {
+
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
         if (!SessionManager.isAdmin(session)) return "redirect:/customer/dashboard";
+
         String id = "P" + System.currentTimeMillis();
-        paymentService.createPayment(new Payment(id, bookingId, passengerName, amount, method, status));
+        Payment payment;
+
+        if ("ONLINE".equals(method) && transactionId != null && !transactionId.isEmpty()) {
+            // Use OnlinePayment child class — Polymorphism
+            payment = new OnlinePayment(id, bookingId, passengerName, amount, transactionId);
+        } else {
+            // Use standard Payment parent class
+            payment = new Payment(id, bookingId, passengerName, amount, method, status);
+        }
+
+        paymentService.createPayment(payment);
         return "redirect:/payments/list";
     }
 
-    // UPDATE — Admin only
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable String id, HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -68,7 +82,6 @@ public class PaymentController {
         return "redirect:/payments/list";
     }
 
-    // DELETE — Admin only
     @GetMapping("/delete/{id}")
     public String deletePayment(@PathVariable String id, HttpSession session) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";

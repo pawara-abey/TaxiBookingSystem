@@ -1,14 +1,34 @@
 package com.taxibookingsystem.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "reviews")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "review_type", discriminatorType = DiscriminatorType.STRING)
+@DiscriminatorValue("STANDARD")
 public class Review {
 
-    // Encapsulation — private fields
+    @Id
+    @Column(name = "review_id")
     private String reviewId;
+
+    @Column(name = "booking_id", nullable = false)
     private String bookingId;
+
+    @Column(name = "passenger_name", nullable = false)
     private String passengerName;
-    private int rating;       // 1 - 5
+
+    @Column(name = "rating", nullable = false)
+    private int rating;
+
+    @Column(name = "comment", columnDefinition = "TEXT")
     private String comment;
-    private String status;    // PENDING, APPROVED, REJECTED
+
+    @Column(name = "status", nullable = false)
+    private String status;
+
+    public Review() {}
 
     public Review(String reviewId, String bookingId, String passengerName,
                   int rating, String comment, String status) {
@@ -20,7 +40,8 @@ public class Review {
         this.status = status;
     }
 
-    public Review() {}
+    // Helper for Thymeleaf
+    public String getReviewType() { return "STANDARD"; }
 
     public String getReviewId()      { return reviewId; }
     public String getBookingId()     { return bookingId; }
@@ -35,10 +56,4 @@ public class Review {
     public void setRating(int rating)                  { this.rating = rating; }
     public void setComment(String comment)             { this.comment = comment; }
     public void setStatus(String status)               { this.status = status; }
-
-    // File write — CSV format
-    public String toFileString() {
-        return reviewId + "," + bookingId + "," + passengerName + ","
-                + rating + "," + comment + "," + status;
-    }
 }

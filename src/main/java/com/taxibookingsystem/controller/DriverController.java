@@ -1,9 +1,11 @@
 package com.taxibookingsystem.controller;
 
 import com.taxibookingsystem.model.Driver;
+import com.taxibookingsystem.model.PremiumDriver;
 import com.taxibookingsystem.service.DriverService;
 import com.taxibookingsystem.util.SessionManager;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -12,9 +14,9 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/drivers")
 public class DriverController {
 
-    private final DriverService driverService = new DriverService();
+    @Autowired
+    private DriverService driverService;
 
-    // READ — Admin only
     @GetMapping("/list")
     public String listDrivers(HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -24,31 +26,43 @@ public class DriverController {
         return "driver-list";
     }
 
-    // CREATE — Admin only
     @GetMapping("/new")
     public String showAddForm(HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
         if (!SessionManager.isAdmin(session)) return "redirect:/customer/dashboard";
-
         model.addAttribute("user", SessionManager.getLoggedInUser(session));
-
         return "driver-add";
     }
 
     @PostMapping("/create")
-    public String createDriver(@RequestParam String name,
-                               @RequestParam String phone,
-                               @RequestParam String licenseNumber,
-                               @RequestParam String status,
-                               HttpSession session) {
+    public String createDriver(
+            @RequestParam String name,
+            @RequestParam String phone,
+            @RequestParam String licenseNumber,
+            @RequestParam String status,
+            @RequestParam(defaultValue = "STANDARD") String driverType,
+            @RequestParam(required = false) String premVehicleType,
+            @RequestParam(defaultValue = "0.0") double rating,
+            HttpSession session) {
+
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
         if (!SessionManager.isAdmin(session)) return "redirect:/customer/dashboard";
+
         String id = "D" + System.currentTimeMillis();
-        driverService.createDriver(new Driver(id, name, phone, licenseNumber, status));
+        Driver driver;
+
+        if ("PREMIUM".equals(driverType)) {
+            // Use PremiumDriver child class
+            driver = new PremiumDriver(id, name, phone, licenseNumber, premVehicleType, rating);
+        } else {
+            // Use standard Driver parent class
+            driver = new Driver(id, name, phone, licenseNumber, status);
+        }
+
+        driverService.createDriver(driver);
         return "redirect:/drivers/list";
     }
 
-    // UPDATE — Admin only
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable String id, HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -69,7 +83,6 @@ public class DriverController {
         return "redirect:/drivers/list";
     }
 
-    // DELETE — Admin only
     @GetMapping("/delete/{id}")
     public String deleteDriver(@PathVariable String id, HttpSession session) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";

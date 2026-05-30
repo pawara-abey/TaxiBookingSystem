@@ -1,9 +1,11 @@
 package com.taxibookingsystem.controller;
 
 import com.taxibookingsystem.model.Review;
+import com.taxibookingsystem.model.VerifiedReview;
 import com.taxibookingsystem.service.ReviewService;
 import com.taxibookingsystem.util.SessionManager;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -12,9 +14,9 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/reviews")
 public class ReviewController {
 
-    private final ReviewService reviewService = new ReviewService();
+    @Autowired
+    private ReviewService reviewService;
 
-    // READ — Admin + Customer
     @GetMapping("/list")
     public String listReviews(HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -24,7 +26,6 @@ public class ReviewController {
         return "review-list";
     }
 
-    // CREATE — Admin + Customer
     @GetMapping("/new")
     public String showAddForm(HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -33,20 +34,30 @@ public class ReviewController {
     }
 
     @PostMapping("/create")
-    public String createReview(@RequestParam String bookingId,
-                               @RequestParam String passengerName,
-                               @RequestParam int rating,
-                               @RequestParam String comment,
-                               HttpSession session) {
+    public String createReview(
+            @RequestParam String bookingId,
+            @RequestParam String passengerName,
+            @RequestParam int rating,
+            @RequestParam String comment,
+            HttpSession session) {
+
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
         String id = "R" + System.currentTimeMillis();
-        // Customer ලෙස PENDING — Admin ලෙස APPROVED
-        String status = SessionManager.isAdmin(session) ? "APPROVED" : "PENDING";
-        reviewService.createReview(new Review(id, bookingId, passengerName, rating, comment, status));
+
+        // Customer → PENDING standard Review
+        // Admin → APPROVED VerifiedReview (Polymorphism)
+        Review review;
+        if (SessionManager.isAdmin(session)) {
+            String adminName = SessionManager.getLoggedInUser(session).getUsername();
+            review = new VerifiedReview(id, bookingId, passengerName, rating, comment, adminName);
+        } else {
+            review = new Review(id, bookingId, passengerName, rating, comment, "PENDING");
+        }
+
+        reviewService.createReview(review);
         return "redirect:/reviews/list";
     }
 
-    // UPDATE — Admin only
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable String id, HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -57,17 +68,25 @@ public class ReviewController {
     }
 
     @PostMapping("/update")
-    public String updateReview(@RequestParam String reviewId,
-                               @RequestParam String comment,
-                               @RequestParam String status,
-                               HttpSession session) {
+    public String updateReview(
+            @RequestParam String reviewId,
+            @RequestParam String comment,
+            @RequestParam String status,
+            @RequestParam(required = false) String verifiedBy,
+            HttpSession session) {
+
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
         if (!SessionManager.isAdmin(session)) return "redirect:/customer/dashboard";
-        reviewService.updateReview(reviewId, comment, status);
+
+        // If approving → save as VerifiedReview
+        if ("APPROVED".equals(status) && verifiedBy != null && !verifiedBy.isEmpty()) {
+            reviewService.approveAsVerified(reviewId, comment, verifiedBy);
+        } else {
+            reviewService.updateReview(reviewId, comment, status);
+        }
         return "redirect:/reviews/list";
     }
 
-    // DELETE — Admin only
     @GetMapping("/delete/{id}")
     public String deleteReview(@PathVariable String id, HttpSession session) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";

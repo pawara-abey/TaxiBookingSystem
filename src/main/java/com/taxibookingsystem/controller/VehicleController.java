@@ -1,9 +1,11 @@
 package com.taxibookingsystem.controller;
 
+import com.taxibookingsystem.model.LuxuryVehicle;
 import com.taxibookingsystem.model.Vehicle;
 import com.taxibookingsystem.service.VehicleService;
 import com.taxibookingsystem.util.SessionManager;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -12,9 +14,9 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/vehicles")
 public class VehicleController {
 
-    private final VehicleService vehicleService = new VehicleService();
+    @Autowired
+    private VehicleService vehicleService;
 
-    // READ — Admin only
     @GetMapping("/list")
     public String listVehicles(HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -24,7 +26,6 @@ public class VehicleController {
         return "vehicle-list";
     }
 
-    // CREATE — Admin only
     @GetMapping("/new")
     public String showAddForm(HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -34,20 +35,34 @@ public class VehicleController {
     }
 
     @PostMapping("/create")
-    public String createVehicle(@RequestParam String plateNumber,
-                                @RequestParam String brand,
-                                @RequestParam String model,
-                                @RequestParam String type,
-                                @RequestParam String status,
-                                HttpSession session) {
+    public String createVehicle(
+            @RequestParam String plateNumber,
+            @RequestParam String brand,
+            @RequestParam String model,
+            @RequestParam String type,
+            @RequestParam String status,
+            @RequestParam(defaultValue = "STANDARD") String vehicleCategory,
+            @RequestParam(required = false) String amenities,
+            HttpSession session) {
+
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
         if (!SessionManager.isAdmin(session)) return "redirect:/customer/dashboard";
+
         String id = "V" + System.currentTimeMillis();
-        vehicleService.createVehicle(new Vehicle(id, plateNumber, brand, model, type, status));
+        Vehicle vehicle;
+
+        if ("LUXURY".equals(vehicleCategory)) {
+            // Use LuxuryVehicle child class — Polymorphism
+            vehicle = new LuxuryVehicle(id, plateNumber, brand, model, amenities);
+        } else {
+            // Use standard Vehicle parent class
+            vehicle = new Vehicle(id, plateNumber, brand, model, type, status);
+        }
+
+        vehicleService.createVehicle(vehicle);
         return "redirect:/vehicles/list";
     }
 
-    // UPDATE — Admin only
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable String id, HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -68,7 +83,6 @@ public class VehicleController {
         return "redirect:/vehicles/list";
     }
 
-    // DELETE — Admin only
     @GetMapping("/delete/{id}")
     public String deleteVehicle(@PathVariable String id, HttpSession session) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";

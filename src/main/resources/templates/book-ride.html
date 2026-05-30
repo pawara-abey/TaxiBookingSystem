@@ -6,57 +6,74 @@
     <title>Book a Ride</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background: #111318 !important; font-family: 'Segoe UI', sans-serif; }
-        nav { background: rgba(10,10,10,0.9); padding: 14px 32px; border-bottom: 1px solid #2A2D35; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-        .logo { font-size: 18px; font-weight: 800; color: #fff; text-decoration: none; }
-        .logo span { color: #F5C518; }
-        .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-        .nav-links a { color: #7A7D85; text-decoration: none; font-size: 12px; padding: 5px 10px; border-radius: 8px; transition: all 0.2s; }
-        .nav-links a:hover { color: #F5C518; background: rgba(245,197,24,0.08); }
-        .user-badge-admin { background: rgba(245,197,24,0.15); color: #F5C518; border: 1px solid rgba(245,197,24,0.3); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-        .user-badge-customer { background: rgba(59,130,246,0.15); color: #3B82F6; border: 1px solid rgba(59,130,246,0.3); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-        .btn-logout { background: rgba(239,68,68,0.1); color: #EF4444; border: 1px solid rgba(239,68,68,0.2); padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none; }
-        .btn-logout:hover { background: #EF4444; color: #fff; }
-        .card { background: #1A1D24 !important; border: 1px solid #2A2D35 !important; border-radius: 16px !important; box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important; }
-        .card-header { background: #F5C518 !important; border-radius: 16px 16px 0 0 !important; padding: 18px 24px !important; border-bottom: none !important; }
-        .card-header h4 { color: #0A0A0A !important; font-weight: 700; margin: 0; font-size: 20px; }
-        .card-body { padding: 28px 24px !important; }
-        .form-label { color: #9A9DA5 !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0.8px !important; text-transform: uppercase !important; margin-bottom: 8px !important; transition: color 0.2s; }
-        .form-control { background: rgba(255,255,255,0.05) !important; border: 1px solid #2A2D35 !important; border-radius: 10px !important; color: #F0F0F0 !important; padding: 12px 16px !important; font-size: 15px !important; transition: all 0.25s !important; }
-        .form-control::placeholder { color: #555860 !important; }
-        .form-control:focus { background: rgba(245,197,24,0.06) !important; border-color: #F5C518 !important; box-shadow: 0 0 0 3px rgba(245,197,24,0.12) !important; color: #F0F0F0 !important; }
-        .btn-warning { background: #F5C518 !important; border: none !important; color: #0A0A0A !important; font-weight: 700 !important; font-size: 15px !important; padding: 13px !important; border-radius: 10px !important; transition: all 0.25s !important; }
-        .btn-warning:hover { background: #D4A800 !important; transform: translateY(-2px) !important; box-shadow: 0 8px 24px rgba(245,197,24,0.3) !important; color: #0A0A0A !important; }
-        .card-footer { background: #161820 !important; border-top: 1px solid #2A2D35 !important; border-radius: 0 0 16px 16px !important; padding: 14px 24px !important; }
-        .btn-outline-secondary { color: #7A7D85 !important; border-color: #2A2D35 !important; border-radius: 8px !important; font-size: 13px !important; }
-        .btn-outline-secondary:hover { background: #2A2D35 !important; color: #F0F0F0 !important; }
-        .mb-3 { margin-bottom: 18px !important; }
+        body { background:#111318 !important; font-family:'Segoe UI',sans-serif; }
+        nav { background:rgba(10,10,10,0.9); padding:14px 32px; border-bottom:1px solid #2A2D35; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+        .logo { font-size:18px; font-weight:800; color:#fff; text-decoration:none; }
+        .logo span { color:#F5C518; }
+        .nav-links a { color:#7A7D85; text-decoration:none; font-size:12px; padding:5px 10px; border-radius:8px; }
+        .nav-links a:hover { color:#F5C518; background:rgba(245,197,24,0.08); }
+        .nav-links { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+        .badge-admin { background:rgba(245,197,24,0.15); color:#F5C518; border:1px solid rgba(245,197,24,0.3); padding:4px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+        .badge-cust  { background:rgba(59,130,246,0.15); color:#3B82F6; border:1px solid rgba(59,130,246,0.3); padding:4px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+        .btn-logout  { background:rgba(239,68,68,0.1); color:#EF4444; border:1px solid rgba(239,68,68,0.2); padding:5px 12px; border-radius:8px; font-size:12px; font-weight:600; text-decoration:none; }
+        .btn-logout:hover { background:#EF4444; color:#fff; }
+        .card { background:#1A1D24 !important; border:1px solid #2A2D35 !important; border-radius:16px !important; box-shadow:0 8px 32px rgba(0,0,0,0.4) !important; }
+        .card-header { background:#F5C518 !important; border-radius:16px 16px 0 0 !important; padding:18px 24px !important; border-bottom:none !important; }
+        .card-header h4 { color:#0A0A0A !important; font-weight:700; margin:0; }
+        .card-body { padding:28px 24px !important; }
+        .form-label { color:#9A9DA5 !important; font-size:12px !important; font-weight:600 !important; letter-spacing:0.8px !important; text-transform:uppercase !important; margin-bottom:8px !important; }
+        .form-control, .form-select { background:rgba(255,255,255,0.05) !important; border:1px solid #2A2D35 !important; border-radius:10px !important; color:#F0F0F0 !important; padding:12px 16px !important; font-size:14px !important; transition:all 0.25s !important; }
+        .form-control::placeholder { color:#555860 !important; }
+        .form-control:focus, .form-select:focus { background:rgba(245,197,24,0.06) !important; border-color:#F5C518 !important; box-shadow:0 0 0 3px rgba(245,197,24,0.12) !important; color:#F0F0F0 !important; }
+        .form-select option { background:#1A1D24 !important; color:#F0F0F0 !important; }
+        .btn-type { flex:1; padding:10px; border-radius:10px; border:1.5px solid #2A2D35; background:transparent; color:#7A7D85; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; text-align:center; }
+        .btn-type.selected-standard { border-color:#F5C518; color:#F5C518; background:rgba(245,197,24,0.08); }
+        .btn-type.selected-premium  { border-color:#A855F7; color:#A855F7; background:rgba(168,85,247,0.08); }
+        .btn-warning { background:#F5C518 !important; border:none !important; color:#0A0A0A !important; font-weight:700 !important; font-size:15px !important; padding:13px !important; border-radius:10px !important; transition:all 0.25s !important; }
+        .btn-warning:hover { background:#D4A800 !important; transform:translateY(-2px) !important; color:#0A0A0A !important; }
+        .premium-section { background:rgba(168,85,247,0.07); border:1px solid rgba(168,85,247,0.2); border-radius:12px; padding:16px; margin-top:8px; display:none; }
+        .fare-display { background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.25); border-radius:10px; padding:12px 16px; margin-top:12px; display:none; }
+        .fare-amount { color:#22C55E; font-size:20px; font-weight:700; }
+        .mb-3 { margin-bottom:18px !important; }
+        .card-footer { background:#161820 !important; border-top:1px solid #2A2D35 !important; border-radius:0 0 16px 16px !important; padding:14px 24px !important; }
+        .btn-outline-secondary { color:#7A7D85 !important; border-color:#2A2D35 !important; border-radius:8px !important; font-size:13px !important; }
+        .btn-outline-secondary:hover { background:#2A2D35 !important; color:#F0F0F0 !important; }
     </style>
 </head>
 <body>
 <nav>
-    <a class="logo" th:href="${user.role == 'ADMIN'} ? '/admin/dashboard' : '/customer/dashboard'">Ride<span>Ease</span></a>
+    <a class="logo" th:href="${user.role=='ADMIN'}?'/admin/dashboard':'/customer/dashboard'">Ride<span>Ease</span></a>
     <div class="nav-links">
         <a href="/bookings/list">🚕 Bookings</a>
-        <a th:if="${user.role == 'ADMIN'}" href="/users/list">👤 Users</a>
-        <a th:if="${user.role == 'ADMIN'}" href="/drivers/list">🚗 Drivers</a>
+        <a th:if="${user.role=='ADMIN'}" href="/users/list">👤 Users</a>
+        <a th:if="${user.role=='ADMIN'}" href="/drivers/list">🚗 Drivers</a>
         <a href="/payments/list">💳 Payments</a>
-        <a th:if="${user.role == 'ADMIN'}" href="/vehicles/list">🚙 Vehicles</a>
+        <a th:if="${user.role=='ADMIN'}" href="/vehicles/list">🚙 Vehicles</a>
         <a href="/reviews/list">⭐ Reviews</a>
-        <span th:if="${user.role == 'ADMIN'}" class="user-badge-admin">👑 <span th:text="${user.username}"></span></span>
-        <span th:if="${user.role != 'ADMIN'}" class="user-badge-customer">👤 <span th:text="${user.username}"></span></span>
+        <span th:if="${user.role=='ADMIN'}" class="badge-admin">👑 <span th:text="${user.username}"></span></span>
+        <span th:if="${user.role!='ADMIN'}" class="badge-cust">👤 <span th:text="${user.username}"></span></span>
         <a href="/logout" class="btn-logout">Logout</a>
     </div>
 </nav>
+
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card shadow-sm">
-                <div class="card-header bg-warning">
-                    <h4>🚕 Book a Ride</h4>
-                </div>
+                <div class="card-header"><h4>🚕 Book a Ride</h4></div>
                 <div class="card-body">
-                    <form th:action="@{/bookings/create}" method="post">
+                    <form th:action="@{/bookings/create}" method="post" id="bookForm">
+
+                        <!-- Booking Type -->
+                        <div class="mb-3">
+                            <label class="form-label">Booking Type</label>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn-type selected-standard" id="btnStd" onclick="setType('STANDARD')">🚗 Standard (Rs.50/km)</button>
+                                <button type="button" class="btn-type" id="btnPrem" onclick="setType('PREMIUM')">💎 Premium (Rs.100/km)</button>
+                            </div>
+                            <input type="hidden" name="bookingType" id="bookingType" value="STANDARD">
+                        </div>
+
                         <div class="mb-3">
                             <label class="form-label">Passenger Name</label>
                             <input type="text" name="passengerName" class="form-control" placeholder="Enter your name" required>
@@ -69,7 +86,33 @@
                             <label class="form-label">Drop Location</label>
                             <input type="text" name="dropLocation" class="form-control" placeholder="Where to?" required>
                         </div>
-                        <button type="submit" class="btn btn-warning w-100">🚀 Book Now</button>
+                        <div class="mb-3">
+                            <label class="form-label">Distance (km)</label>
+                            <input type="number" name="distanceKm" id="distanceKm" class="form-control" placeholder="e.g. 10" min="0" step="0.1" oninput="calcFare()">
+                        </div>
+
+                        <!-- Premium fields -->
+                        <div class="premium-section" id="premiumSection">
+                            <div class="mb-3">
+                                <label class="form-label" style="color:#A855F7 !important;">Vehicle Type</label>
+                                <select name="premVehicleType" class="form-select">
+                                    <option value="SUV">🚙 SUV</option>
+                                    <option value="SEDAN">🚗 Luxury Sedan</option>
+                                    <option value="VAN">🚐 Premium Van</option>
+                                </select>
+                            </div>
+                            <div class="form-check" style="padding:8px 0;">
+                                <input class="form-check-input" type="checkbox" name="airportPickup" id="airportPickup" value="true" onchange="calcFare()">
+                                <label class="form-check-label" style="color:#F0F0F0; font-size:13px;">✈️ Airport Pickup (+Rs.500)</label>
+                            </div>
+                        </div>
+
+                        <!-- Fare display -->
+                        <div class="fare-display" id="fareDisplay">
+                            Estimated Fare: <span class="fare-amount" id="fareAmount">Rs.0</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-warning w-100 mt-3">🚀 Book Now</button>
                     </form>
                 </div>
                 <div class="card-footer">
@@ -79,20 +122,24 @@
         </div>
     </div>
 </div>
+
 <script>
-    document.querySelectorAll('.form-control').forEach(input => {
-      input.addEventListener('focus', function() {
-        this.closest('.mb-3').querySelector('.form-label').style.color = '#F5C518';
-      });
-      input.addEventListener('blur', function() {
-        this.closest('.mb-3').querySelector('.form-label').style.color = '#9A9DA5';
-      });
-    });
-    document.querySelector('form').addEventListener('submit', function() {
-      const btn = this.querySelector('.btn-warning');
-      btn.innerHTML = '⏳ Booking...';
-      btn.style.opacity = '0.8';
-    });
+    function setType(type) {
+      document.getElementById('bookingType').value = type;
+      document.getElementById('premiumSection').style.display = type==='PREMIUM' ? 'block' : 'none';
+      document.getElementById('btnStd').className  = 'btn-type ' + (type==='STANDARD' ? 'selected-standard' : '');
+      document.getElementById('btnPrem').className = 'btn-type ' + (type==='PREMIUM'  ? 'selected-premium'  : '');
+      calcFare();
+    }
+    function calcFare() {
+      const dist = parseFloat(document.getElementById('distanceKm').value) || 0;
+      if (dist <= 0) { document.getElementById('fareDisplay').style.display='none'; return; }
+      const isPrem = document.getElementById('bookingType').value === 'PREMIUM';
+      const isAirport = document.getElementById('airportPickup').checked;
+      let fare = isPrem ? dist*100 + (isAirport ? 500 : 0) : dist*50;
+      document.getElementById('fareAmount').textContent = 'Rs.' + fare.toFixed(2);
+      document.getElementById('fareDisplay').style.display = 'block';
+    }
 </script>
 </body>
 </html>

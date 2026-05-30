@@ -1,9 +1,15 @@
 package com.taxibookingsystem.model;
 
-// Inheritance — OnlinePayment extends Payment
+import jakarta.persistence.*;
+
+@Entity
+@DiscriminatorValue("ONLINE")
 public class OnlinePayment extends Payment {
 
+    @Column(name = "transaction_id")
     private String transactionId;
+
+    public OnlinePayment() {}
 
     public OnlinePayment(String paymentId, String bookingId, String passengerName,
                          double amount, String transactionId) {
@@ -11,12 +17,16 @@ public class OnlinePayment extends Payment {
         this.transactionId = transactionId;
     }
 
-    // Polymorphism — override getMethod()
+    // Polymorphism — @Override
     @Override
     public String getMethod() {
         return "ONLINE (TXN: " + transactionId + ")";
     }
 
-    public String getTransactionId() { return transactionId; }
-    public void setTransactionId(String transactionId) { this.transactionId = transactionId; }
+    // Helper for Thymeleaf
+    @Override
+    public String getPaymentType() { return "ONLINE"; }
+
+    public String getTransactionId()           { return transactionId; }
+    public void setTransactionId(String t)     { this.transactionId = t; }
 }

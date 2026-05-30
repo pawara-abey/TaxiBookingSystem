@@ -6,31 +6,31 @@
     <title>Add Payment</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background: #111318 !important; font-family: 'Segoe UI', sans-serif; }
-        nav { background: rgba(10,10,10,0.9); padding: 14px 32px; border-bottom: 1px solid #2A2D35; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-        .logo { font-size: 18px; font-weight: 800; color: #fff; text-decoration: none; }
-        .logo span { color: #F5C518; }
-        .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-        .nav-links a { color: #7A7D85; text-decoration: none; font-size: 12px; padding: 5px 10px; border-radius: 8px; transition: all 0.2s; }
-        .nav-links a:hover { color: #F5C518; background: rgba(245,197,24,0.08); }
-        .user-badge-admin { background: rgba(245,197,24,0.15); color: #F5C518; border: 1px solid rgba(245,197,24,0.3); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-        .btn-logout { background: rgba(239,68,68,0.1); color: #EF4444; border: 1px solid rgba(239,68,68,0.2); padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none; }
-        .btn-logout:hover { background: #EF4444; color: #fff; }
-        .card { background: #1A1D24 !important; border: 1px solid #2A2D35 !important; border-radius: 16px !important; box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important; }
-        .card-header { background: #F5C518 !important; border-radius: 16px 16px 0 0 !important; padding: 18px 24px !important; border-bottom: none !important; }
-        .card-header h4 { color: #0A0A0A !important; font-weight: 700; margin: 0; font-size: 20px; }
-        .card-body { padding: 28px 24px !important; }
-        .form-label { color: #9A9DA5 !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0.8px !important; text-transform: uppercase !important; margin-bottom: 8px !important; transition: color 0.2s; }
-        .form-control, .form-select { background: rgba(255,255,255,0.05) !important; border: 1px solid #2A2D35 !important; border-radius: 10px !important; color: #F0F0F0 !important; padding: 12px 16px !important; font-size: 15px !important; transition: all 0.25s !important; }
-        .form-control::placeholder { color: #555860 !important; }
-        .form-control:focus, .form-select:focus { background: rgba(245,197,24,0.06) !important; border-color: #F5C518 !important; box-shadow: 0 0 0 3px rgba(245,197,24,0.12) !important; color: #F0F0F0 !important; }
-        .form-select option { background: #1A1D24 !important; color: #F0F0F0 !important; }
-        .btn-warning { background: #F5C518 !important; border: none !important; color: #0A0A0A !important; font-weight: 700 !important; font-size: 15px !important; padding: 13px !important; border-radius: 10px !important; transition: all 0.25s !important; }
-        .btn-warning:hover { background: #D4A800 !important; transform: translateY(-2px) !important; color: #0A0A0A !important; }
-        .card-footer { background: #161820 !important; border-top: 1px solid #2A2D35 !important; border-radius: 0 0 16px 16px !important; padding: 14px 24px !important; }
-        .btn-outline-secondary { color: #7A7D85 !important; border-color: #2A2D35 !important; border-radius: 8px !important; font-size: 13px !important; }
-        .btn-outline-secondary:hover { background: #2A2D35 !important; color: #F0F0F0 !important; }
-        .mb-3 { margin-bottom: 18px !important; }
+        body { background:#111318 !important; font-family:'Segoe UI',sans-serif; }
+        nav { background:rgba(10,10,10,0.9); padding:14px 32px; border-bottom:1px solid #2A2D35; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+        .logo { font-size:18px; font-weight:800; color:#fff; text-decoration:none; }
+        .logo span { color:#F5C518; }
+        .nav-links a { color:#7A7D85; text-decoration:none; font-size:12px; padding:5px 10px; border-radius:8px; }
+        .nav-links a:hover { color:#F5C518; background:rgba(245,197,24,0.08); }
+        .nav-links { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+        .badge-admin { background:rgba(245,197,24,0.15); color:#F5C518; border:1px solid rgba(245,197,24,0.3); padding:4px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+        .btn-logout  { background:rgba(239,68,68,0.1); color:#EF4444; border:1px solid rgba(239,68,68,0.2); padding:5px 12px; border-radius:8px; font-size:12px; font-weight:600; text-decoration:none; }
+        .btn-logout:hover { background:#EF4444; color:#fff; }
+        .card { background:#1A1D24 !important; border:1px solid #2A2D35 !important; border-radius:16px !important; box-shadow:0 8px 32px rgba(0,0,0,0.4) !important; }
+        .card-header { background:#F5C518 !important; border-radius:16px 16px 0 0 !important; padding:18px 24px !important; border-bottom:none !important; }
+        .card-header h4 { color:#0A0A0A !important; font-weight:700; margin:0; }
+        .card-body { padding:28px 24px !important; }
+        .form-label { color:#9A9DA5 !important; font-size:12px !important; font-weight:600 !important; letter-spacing:0.8px !important; text-transform:uppercase !important; margin-bottom:8px !important; }
+        .form-control, .form-select { background:rgba(255,255,255,0.05) !important; border:1px solid #2A2D35 !important; border-radius:10px !important; color:#F0F0F0 !important; padding:12px 16px !important; font-size:14px !important; transition:all 0.25s !important; }
+        .form-control::placeholder { color:#555860 !important; }
+        .form-control:focus, .form-select:focus { background:rgba(245,197,24,0.06) !important; border-color:#F5C518 !important; box-shadow:0 0 0 3px rgba(245,197,24,0.12) !important; color:#F0F0F0 !important; }
+        .form-select option { background:#1A1D24 !important; color:#F0F0F0 !important; }
+        .online-section { background:rgba(59,130,246,0.07); border:1px solid rgba(59,130,246,0.2); border-radius:12px; padding:16px; margin-top:8px; display:none; }
+        .btn-warning { background:#F5C518 !important; border:none !important; color:#0A0A0A !important; font-weight:700 !important; font-size:15px !important; padding:13px !important; border-radius:10px !important; transition:all 0.25s !important; }
+        .btn-warning:hover { background:#D4A800 !important; transform:translateY(-2px) !important; color:#0A0A0A !important; }
+        .card-footer { background:#161820 !important; border-top:1px solid #2A2D35 !important; border-radius:0 0 16px 16px !important; padding:14px 24px !important; }
+        .btn-outline-secondary { color:#7A7D85 !important; border-color:#2A2D35 !important; border-radius:8px !important; font-size:13px !important; }
+        .mb-3 { margin-bottom:18px !important; }
     </style>
 </head>
 <body>
@@ -43,17 +43,16 @@
         <a href="/payments/list">💳 Payments</a>
         <a href="/vehicles/list">🚙 Vehicles</a>
         <a href="/reviews/list">⭐ Reviews</a>
-        <span class="user-badge-admin">👑 <span th:text="${user.username}"></span></span>
+        <span class="badge-admin">👑 <span th:text="${user.username}"></span></span>
         <a href="/logout" class="btn-logout">Logout</a>
     </div>
 </nav>
+
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card shadow-sm">
-                <div class="card-header">
-                    <h4>💳 Add Payment</h4>
-                </div>
+                <div class="card-header"><h4>💳 Add Payment</h4></div>
                 <div class="card-body">
                     <form th:action="@{/payments/create}" method="post">
                         <div class="mb-3">
@@ -70,12 +69,22 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Payment Method</label>
-                            <select name="method" class="form-select">
+                            <select name="method" class="form-select" id="methodSelect" onchange="checkMethod()">
                                 <option value="CASH">💵 Cash</option>
                                 <option value="CARD">💳 Card</option>
                                 <option value="ONLINE">🌐 Online</option>
                             </select>
                         </div>
+
+                        <!-- Online payment — Transaction ID (OnlinePayment child class) -->
+                        <div class="online-section" id="onlineSection">
+                            <div class="mb-3">
+                                <label class="form-label" style="color:#3B82F6 !important;">Transaction ID</label>
+                                <input type="text" name="transactionId" class="form-control" placeholder="e.g. TXN123456789">
+                                <small style="color:#666; font-size:11px;">OnlinePayment class ලෙස save වෙනවා — @Override getMethod()</small>
+                            </div>
+                        </div>
+
                         <div class="mb-3">
                             <label class="form-label">Status</label>
                             <select name="status" class="form-select">
@@ -95,14 +104,10 @@
     </div>
 </div>
 <script>
-    document.querySelectorAll('.form-control').forEach(input => {
-      input.addEventListener('focus', function() { this.closest('.mb-3').querySelector('.form-label').style.color = '#F5C518'; });
-      input.addEventListener('blur', function() { this.closest('.mb-3').querySelector('.form-label').style.color = '#9A9DA5'; });
-    });
-    document.querySelector('form').addEventListener('submit', function() {
-      const btn = this.querySelector('.btn-warning');
-      btn.innerHTML = '⏳ Processing...'; btn.style.opacity = '0.8';
-    });
+    function checkMethod() {
+      const method = document.getElementById('methodSelect').value;
+      document.getElementById('onlineSection').style.display = method==='ONLINE' ? 'block' : 'none';
+    }
 </script>
 </body>
 </html>

@@ -1,15 +1,30 @@
 package com.taxibookingsystem.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "users")
 public class User {
 
-    // Encapsulation — private fields
+    @Id
+    @Column(name = "user_id")
     private String userId;
+
+    @Column(name = "username", nullable = false, unique = true)
     private String username;
+
+    @Column(name = "email", nullable = false)
     private String email;
+
+    @Column(name = "password", nullable = false)
     private String password;
+
+    @Column(name = "role", nullable = false)
     private String role; // ADMIN or USER
 
-    // Constructor
+    // Constructors
+    public User() {}
+
     public User(String userId, String username, String email, String password, String role) {
         this.userId = userId;
         this.username = username;
@@ -17,8 +32,6 @@ public class User {
         this.password = password;
         this.role = role;
     }
-
-    public User() {}
 
     // Getters
     public String getUserId()   { return userId; }
@@ -33,9 +46,4 @@ public class User {
     public void setEmail(String email)       { this.email = email; }
     public void setPassword(String password) { this.password = password; }
     public void setRole(String role)         { this.role = role; }
-
-    // File write — CSV format
-    public String toFileString() {
-        return userId + "," + username + "," + email + "," + password + "," + role;
-    }
 }

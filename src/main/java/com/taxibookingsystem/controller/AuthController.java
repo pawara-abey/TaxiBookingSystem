@@ -4,18 +4,17 @@ import com.taxibookingsystem.model.User;
 import com.taxibookingsystem.service.UserService;
 import com.taxibookingsystem.util.SessionManager;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @Controller
 public class AuthController {
 
-    private final UserService userService = new UserService();
+    @Autowired
+    private UserService userService;
 
-    // -------- Login page --------
     @GetMapping("/login")
     public String showLoginPage(HttpSession session) {
         if (SessionManager.isLoggedIn(session)) {
@@ -26,21 +25,13 @@ public class AuthController {
         return "login";
     }
 
-    // -------- Login submit --------
     @PostMapping("/login")
     public String login(@RequestParam String username,
                         @RequestParam String password,
                         HttpSession session, Model model) {
 
-        List<User> users = userService.getAllUsers();
-        User foundUser = null;
-
-        for (User u : users) {
-            if (u.getUsername().equals(username) && u.getPassword().equals(password)) {
-                foundUser = u;
-                break;
-            }
-        }
+        // JPA ලෙස database ලෙස check
+        User foundUser = userService.findByUsernameAndPassword(username, password);
 
         if (foundUser != null) {
             SessionManager.setLoggedInUser(session, foundUser);
@@ -53,14 +44,12 @@ public class AuthController {
         }
     }
 
-    // -------- Logout --------
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         SessionManager.logout(session);
         return "redirect:/login";
     }
 
-    // -------- Admin Dashboard --------
     @GetMapping("/admin/dashboard")
     public String adminDashboard(HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -69,7 +58,6 @@ public class AuthController {
         return "admin-dashboard";
     }
 
-    // -------- Customer Dashboard --------
     @GetMapping("/customer/dashboard")
     public String customerDashboard(HttpSession session, Model model) {
         if (!SessionManager.isLoggedIn(session)) return "redirect:/login";
@@ -77,7 +65,6 @@ public class AuthController {
         return "customer-dashboard";
     }
 
-    // -------- Home redirect --------
     @GetMapping("/")
     public String home(HttpSession session) {
         if (SessionManager.isLoggedIn(session)) {

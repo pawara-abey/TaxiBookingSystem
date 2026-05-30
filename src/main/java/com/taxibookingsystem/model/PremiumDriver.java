@@ -1,10 +1,18 @@
 package com.taxibookingsystem.model;
 
-// Inheritance — PremiumDriver extends Driver
+import jakarta.persistence.*;
+
+@Entity
+@DiscriminatorValue("PREMIUM")
 public class PremiumDriver extends Driver {
 
+    @Column(name = "prem_vehicle_type")
     private String vehicleType;
+
+    @Column(name = "rating")
     private double rating;
+
+    public PremiumDriver() {}
 
     public PremiumDriver(String driverId, String name, String phone,
                          String licenseNumber, String vehicleType, double rating) {
@@ -13,14 +21,18 @@ public class PremiumDriver extends Driver {
         this.rating = rating;
     }
 
-    // Polymorphism — override getStatus()
+    // Polymorphism — @Override
     @Override
     public String getStatus() {
-        return "AVAILABLE (" + vehicleType + " | ⭐" + rating + ")";
+        return super.getStatus() + " (" + vehicleType + " | ⭐" + rating + ")";
     }
 
-    public String getVehicleType() { return vehicleType; }
-    public double getRating()      { return rating; }
-    public void setVehicleType(String vehicleType) { this.vehicleType = vehicleType; }
-    public void setRating(double rating)           { this.rating = rating; }
+    // Helper for Thymeleaf
+    @Override
+    public String getDriverType() { return "PREMIUM"; }
+
+    public String getVehicleType()             { return vehicleType; }
+    public double getRating()                  { return rating; }
+    public void setVehicleType(String v)       { this.vehicleType = v; }
+    public void setRating(double r)            { this.rating = r; }
 }
